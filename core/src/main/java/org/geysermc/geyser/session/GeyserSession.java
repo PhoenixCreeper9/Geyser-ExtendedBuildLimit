@@ -944,8 +944,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
                 }
             }
         }
-        minY = Math.max(minY, -512);
-        maxY = Math.min(maxY, 512);
+        minY = Math.max(minY, -2032);
+        maxY = Math.min(maxY, 2032);
 
         if (minY < BedrockDimension.OVERWORLD.minY() || maxY > BedrockDimension.OVERWORLD.maxY()) {
             final boolean isInOverworld = this.bedrockDimension == this.bedrockOverworldDimension;
