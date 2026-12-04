@@ -241,6 +241,7 @@ import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.player.Serv
 import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.player.ServerboundSetCarriedItemPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.player.ServerboundUseItemPacket;
 import org.geysermc.mcprotocollib.protocol.packet.login.serverbound.ServerboundCustomQueryAnswerPacket;
+import org.geysermc.geyser.level.ExtendedHeights;
 
 import java.net.InetSocketAddress;
 import java.time.Instant;
@@ -505,23 +506,25 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
      * The overworld dimension which Bedrock Edition uses.
      */
     private BedrockDimension bedrockOverworldDimension = BedrockDimension.OVERWORLD;
-    
-        /**
-     * The nether dimension which Bedrock Edition uses. Taller than vanilla when the Java server is.
+
+    /**
+     * The nether dimension which Bedrock Edition uses. Taller than vanilla when the
+     * Java server is.
      */
     private BedrockDimension bedrockNetherDimension = BedrockDimension.THE_NETHER;
 
     /**
-     * The end dimension which Bedrock Edition uses. Taller than vanilla when the Java server is.
+     * The end dimension which Bedrock Edition uses. Taller than vanilla when the
+     * Java server is.
      */
     private BedrockDimension bedrockEndDimension = BedrockDimension.THE_END;
-   
+
     /**
      * The dimension of the player.
      * As all entities are in the same world, this can be safely applied to all
      * other entities.
      */
-     
+
     @MonotonicNonNull
     @Setter
     private JavaDimension dimensionType = null;
@@ -999,8 +1002,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
      * Send all necessary packets to load Bedrock into the server
      */
     public void connect() {
-    	
-            // Work out the Bedrock-side height of every dimension (overworld, nether, end).
+
+        // Work out the Bedrock-side height of every dimension (overworld, nether, end).
         Iterable<JavaDimension> javaDimensions = List.of();
         if (this.downstream != null && this.downstream.isState(ProtocolState.GAME)) {
             javaDimensions = this.javaRegistries.registry(JavaRegistries.DIMENSION_TYPE);
@@ -1009,7 +1012,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         this.bedrockOverworldDimension = heights[BedrockDimension.OVERWORLD_ID];
         this.bedrockNetherDimension = heights[BedrockDimension.DEFAULT_NETHER_ID];
         this.bedrockEndDimension = heights[BedrockDimension.END_ID];
-        // setBedrockDimension() already ran for the first login, so point the current dimension at the new objects
+        // setBedrockDimension() already ran for the first login, so point the current
+        // dimension at the new objects
         DimensionUtils.setBedrockDimension(this, this.bedrockDimension.bedrockId());
 
         for (String line : ExtendedHeights.describe(heights)) {
@@ -1024,7 +1028,7 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
                     GeyserIntegratedPackUtil.INTEGRATED_PACK_UUID, "", 192, true));
             this.upstream.sendPacket(dimensionDataPacket);
         }
-        
+
         startGame();
         sentSpawnPacket = true;
         syncEntityProperties();
