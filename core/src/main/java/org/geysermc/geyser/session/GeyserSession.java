@@ -276,7 +276,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private final UpstreamSession upstream;
     private DownstreamSession downstream;
     /**
-     * The loop where all packets and ticking is processed to prevent concurrency issues.
+     * The loop where all packets and ticking is processed to prevent concurrency
+     * issues.
      * If this is manually called, ensure that any exceptions are properly handled.
      */
     private final EventLoop tickEventLoop;
@@ -367,12 +368,15 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private List<ServerLink> serverLinks = List.of();
 
     /**
-     * A list of commands known to the client. These are all the commands that have been sent to us by the server.
+     * A list of commands known to the client. These are all the commands that have
+     * been sent to us by the server.
      */
     @Setter
     private List<String> knownCommands = List.of();
     /**
-     * A list of "restricted" commands known to the client. These are all the commands that have been sent to us by the server, and require some sort of elevated permissions.
+     * A list of "restricted" commands known to the client. These are all the
+     * commands that have been sent to us by the server, and require some sort of
+     * elevated permissions.
      */
     @Setter
     private List<String> restrictedCommands = List.of();
@@ -385,7 +389,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private boolean closingInventory;
 
     /**
-     * Stores the bedrock inventory id of the pending inventory, or -1 if no inventory is pending.
+     * Stores the bedrock inventory id of the pending inventory, or -1 if no
+     * inventory is pending.
      * This id is only set when the block that should be opened exists.
      */
     @Setter
@@ -430,8 +435,10 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private final Map<Vector3i, ItemFrameEntity> itemFrameCache = new Object2ObjectOpenHashMap<>();
 
     /**
-     * A map of all players (and their heads) that are wearing a player head with a custom texture.
-     * Our workaround for these players is to give them a custom skin and geometry to emulate wearing a custom skull.
+     * A map of all players (and their heads) that are wearing a player head with a
+     * custom texture.
+     * Our workaround for these players is to give them a custom skin and geometry
+     * to emulate wearing a custom skull.
      */
     private final Map<UUID, ResolvableProfile> playerWithCustomHeads = new Object2ObjectOpenHashMap<>();
 
@@ -482,13 +489,15 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private boolean shouldSendSneak;
 
     /**
-     * Stores the Java pose that the server and/or Geyser believes the player currently has.
+     * Stores the Java pose that the server and/or Geyser believes the player
+     * currently has.
      */
     @Setter
     private Pose pose = Pose.STANDING;
 
     /**
-     * This is used to keep track of player sprinting and should only change by START_SPRINT and STOP_SPRINT sent by the player, not from flag update.
+     * This is used to keep track of player sprinting and should only change by
+     * START_SPRINT and STOP_SPRINT sent by the player, not from flag update.
      */
     @Setter
     private boolean sprinting;
@@ -497,10 +506,23 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
      * The overworld dimension which Bedrock Edition uses.
      */
     private BedrockDimension bedrockOverworldDimension = BedrockDimension.OVERWORLD;
+    
+        /**
+     * The nether dimension which Bedrock Edition uses. Taller than vanilla when the Java server is.
+     */
+    private BedrockDimension bedrockNetherDimension = BedrockDimension.THE_NETHER;
+
+    /**
+     * The end dimension which Bedrock Edition uses. Taller than vanilla when the Java server is.
+     */
+    private BedrockDimension bedrockEndDimension = BedrockDimension.THE_END;
+   
     /**
      * The dimension of the player.
-     * As all entities are in the same world, this can be safely applied to all other entities.
+     * As all entities are in the same world, this can be safely applied to all
+     * other entities.
      */
+     
     @MonotonicNonNull
     @Setter
     private JavaDimension dimensionType = null;
@@ -522,8 +544,10 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private boolean interacting;
 
     /**
-     * Stores the last position of the block the player interacted with. This can either be a block that the client
-     * placed or an existing block the player interacted with (for example, a chest). <br>
+     * Stores the last position of the block the player interacted with. This can
+     * either be a block that the client
+     * placed or an existing block the player interacted with (for example, a
+     * chest). <br>
      * Initialized as (0, 0, 0) so it is always not-null.
      */
     @Setter
@@ -534,7 +558,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
 
     /**
      * Stores the Java position of the player the last time they interacted.
-     * Used to verify that the player did not move since their last interaction. <br>
+     * Used to verify that the player did not move since their last interaction.
+     * <br>
      * Initialized as (0, 0, 0) so it is always not-null.
      */
     @Setter
@@ -547,17 +572,20 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private Entity mouseoverEntity;
 
     /**
-     * Stores all Java recipes by ID, and matches them to all possible Bedrock recipe identifiers.
+     * Stores all Java recipes by ID, and matches them to all possible Bedrock
+     * recipe identifiers.
      */
     private final Int2ObjectMap<List<String>> javaToBedrockRecipeIds = new Int2ObjectOpenHashMap<>();
 
     private final Int2ObjectMap<GeyserRecipe> craftingRecipes = new Int2ObjectOpenHashMap<>();
     @Setter
-    private Pair<CraftingRecipeData, GeyserRecipe> lastCreatedRecipe = null; // TODO try to prevent sending duplicate recipes
+    private Pair<CraftingRecipeData, GeyserRecipe> lastCreatedRecipe = null; // TODO try to prevent sending duplicate
+                                                                             // recipes
     private final AtomicInteger lastRecipeNetId;
 
     /**
-     * Used to minimize the amount of recipes sent to the client, as the packet is quite heavy
+     * Used to minimize the amount of recipes sent to the client, as the packet is
+     * quite heavy
      * when sent in rapid succession
      */
     @Setter
@@ -565,7 +593,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
 
     /**
      * Saves a list of all stonecutter recipes, for use in a stonecutter inventory.
-     * The key is the Bedrock recipe net ID; the values are their respective output and button ID.
+     * The key is the Bedrock recipe net ID; the values are their respective output
+     * and button ID.
      */
     @Setter
     private Int2ObjectMap<GeyserStonecutterData> stonecutterRecipes = Int2ObjectMaps.emptyMap();
@@ -577,10 +606,14 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     @Setter
     private boolean emulatePost1_13Logic = true;
     /**
-     * Starting in 1.17, Java servers expect the <code>carriedItem</code> parameter of the serverbound click container
-     * packet to be the current contents of the mouse after the transaction has been done. 1.16 expects the clicked slot
-     * contents before any transaction is done. With the current ViaVersion structure, if we do not send what 1.16 expects
-     * and send multiple click container packets, then successive transactions will be rejected.
+     * Starting in 1.17, Java servers expect the <code>carriedItem</code> parameter
+     * of the serverbound click container
+     * packet to be the current contents of the mouse after the transaction has been
+     * done. 1.16 expects the clicked slot
+     * contents before any transaction is done. With the current ViaVersion
+     * structure, if we do not send what 1.16 expects
+     * and send multiple click container packets, then successive transactions will
+     * be rejected.
      */
     @Setter
     private boolean emulatePost1_16Logic = true;
@@ -590,7 +623,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     /**
      * Whether to emulate pre-1.20 smithing table behavior.
      * Adapts ViaVersion's furnace UI to one Bedrock can use.
-     * See {@link org.geysermc.geyser.translator.inventory.OldSmithingTableTranslator}.
+     * See
+     * {@link org.geysermc.geyser.translator.inventory.OldSmithingTableTranslator}.
      */
     @Setter
     private boolean oldSmithingTable = false;
@@ -602,21 +636,25 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private boolean isUsingExperimentalMinecartLogic = false;
 
     /**
-     * The fishing bobber the player has cast, if any. Custom item predicates read whether one exists,
-     * so the held item is resent when that changes. The hook itself is kept so it can be restored
+     * The fishing bobber the player has cast, if any. Custom item predicates read
+     * whether one exists,
+     * so the held item is resent when that changes. The hook itself is kept so it
+     * can be restored
      * after the Bedrock client reels it in on its own.
      */
     private @Nullable FishingHookEntity fishingHook;
 
     /**
-     * The current attack speed of the player. Used for sending proper cooldown timings.
+     * The current attack speed of the player. Used for sending proper cooldown
+     * timings.
      * Setting a default fixes cooldowns not showing up on a fresh world.
      */
     @Setter
     private double attackSpeed = 4.0d;
     /**
      * The time of the last hit. Used to gauge how long the cooldown is taking.
-     * This is a session variable in order to prevent more scheduled threads than necessary.
+     * This is a session variable in order to prevent more scheduled threads than
+     * necessary.
      */
     @Setter
     private long lastHitTime;
@@ -640,14 +678,17 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private boolean inClientPredictedVehicle;
 
     /**
-     * Store the last time the player charged a projectile (crossbow). Used to fix crossbow discharge instantly.
+     * Store the last time the player charged a projectile (crossbow). Used to fix
+     * crossbow discharge instantly.
      */
     @Setter
     private long lastChargedProjectilesTime;
 
     /**
-     * Store the last time the player interacted. Used to fix a right-click spam bug.
-     * See <a href="https://github.com/GeyserMC/Geyser/issues/503">this</a> for context.
+     * Store the last time the player interacted. Used to fix a right-click spam
+     * bug.
+     * See <a href="https://github.com/GeyserMC/Geyser/issues/503">this</a> for
+     * context.
      */
     @Setter
     private long lastInteractionTime;
@@ -679,12 +720,14 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
 
     /**
      * Keep track of fireworks rockets that are attached to the player.
-     * Used to keep track of attached fireworks rocket and improve fireworks rocket boosting parity.
+     * Used to keep track of attached fireworks rocket and improve fireworks rocket
+     * boosting parity.
      */
     private final List<Long> attachedFireworkRockets = new CopyOnWriteArrayList<>();
 
     /**
-     * Controls whether the daylight cycle gamerule has been sent to the client, so the sun/moon remain motionless.
+     * Controls whether the daylight cycle gamerule has been sent to the client, so
+     * the sun/moon remain motionless.
      */
     private boolean shouldClientTickClock = true;
 
@@ -708,7 +751,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private boolean flying = false;
 
     /**
-     * If the current player should be able to noclip through blocks, this is used for void floor workaround and not spectator.
+     * If the current player should be able to noclip through blocks, this is used
+     * for void floor workaround and not spectator.
      */
     private boolean noClip = false;
 
@@ -734,7 +778,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
 
     /**
      * Stores a map of all statistics sent from the server.
-     * The server only sends new statistics back to us, so in order to show all statistics we need to cache existing ones.
+     * The server only sends new statistics back to us, so in order to show all
+     * statistics we need to cache existing ones.
      */
     private final Object2IntMap<Statistic> statistics = new Object2IntOpenHashMap<>(0);
 
@@ -761,7 +806,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private int inventoryClicksLeft = ClickPlan.MAX_CLICKS_PER_TICK;
 
     /**
-     * When an emote of this player was last relayed to other sessions, in milliseconds.
+     * When an emote of this player was last relayed to other sessions, in
+     * milliseconds.
      */
     @Setter
     private long lastEmoteTime;
@@ -777,7 +823,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private int ticks;
 
     /**
-     * The number of ticks that have elapsed since the start of this session according to the client.
+     * The number of ticks that have elapsed since the start of this session
+     * according to the client.
      */
     @Setter
     private long clientTicks;
@@ -785,11 +832,17 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     /**
      * The game ticks counter according to the server.
      *
-     * <p>This is probably the counter you want to use when dealing with ticks on the server. The day time counters can
-     * change and can have a custom rate, however this counter never changes in a dimension, and always has the same rate (1 tick every 20th of a second),
-     * pending any server lag.</p>
+     * <p>
+     * This is probably the counter you want to use when dealing with ticks on the
+     * server. The day time counters can
+     * change and can have a custom rate, however this counter never changes in a
+     * dimension, and always has the same rate (1 tick every 20th of a second),
+     * pending any server lag.
+     * </p>
      *
-     * <p>Note: The TickingStatePacket is currently ignored.</p>
+     * <p>
+     * Note: The TickingStatePacket is currently ignored.
+     * </p>
      */
     @Setter
     private long gameTicks;
@@ -797,39 +850,51 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     /**
      * The day time in ticks according to the server.
      *
-     * <p>Note: The TickingStatePacket is currently ignored.</p>
+     * <p>
+     * Note: The TickingStatePacket is currently ignored.
+     * </p>
      */
     private long dayTimeTicks;
 
     /**
      * The partial day time tick according to the server.
      *
-     * <p>Note: The TickingStatePacket is currently ignored.</p>
+     * <p>
+     * Note: The TickingStatePacket is currently ignored.
+     * </p>
      */
     private double partialTimeTick;
 
     /**
-     * How fast the world time should pass according to the server. Starts at 0, server will tell us what it is when joining.
+     * How fast the world time should pass according to the server. Starts at 0,
+     * server will tell us what it is when joining.
      */
     private float clockRate = 0.0F;
 
     /**
-     * Used to return players back to their vehicles if the server doesn't want them unmounting.
+     * Used to return players back to their vehicles if the server doesn't want them
+     * unmounting.
      */
     @Setter
     private ScheduledFuture<?> mountVehicleScheduledFuture = null;
 
     /**
-     * A cache of IDs from ClientboundKeepAlivePackets or ClientboundPingPacket that have been sent to the Bedrock client, but haven't been returned to the server.
-     * Only used if {@link GeyserConfig.GameplayConfig#forwardPlayerPing()} is enabled.
+     * A cache of IDs from ClientboundKeepAlivePackets or ClientboundPingPacket that
+     * have been sent to the Bedrock client, but haven't been returned to the
+     * server.
+     * Only used if {@link GeyserConfig.GameplayConfig#forwardPlayerPing()} is
+     * enabled.
      */
     private final Queue<Runnable> latencyPingCache = new ConcurrentLinkedQueue<>();
 
     /**
-     * Counter for server switches (incremented in {@link org.geysermc.geyser.translator.protocol.java.JavaStartConfigurationTranslator})
-     * Used for latency ping stack callbacks, so they can return early if a packet was intended for the previous server...
+     * Counter for server switches (incremented in
+     * {@link org.geysermc.geyser.translator.protocol.java.JavaStartConfigurationTranslator})
+     * Used for latency ping stack callbacks, so they can return early if a packet
+     * was intended for the previous server...
      * <p>
-     * We can't just nuke {@link #latencyPingCache} after all sadly, as the ordering in there matters... :(
+     * We can't just nuke {@link #latencyPingCache} after all sadly, as the ordering
+     * in there matters... :(
      */
     @Setter
     private int reconfigCount;
@@ -840,7 +905,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private final List<BedrockPacket> queuedImmediatelyPackets = new ArrayList<>();
 
     /**
-     * Stores the book that is currently being read. Used in {@link org.geysermc.geyser.translator.protocol.java.inventory.JavaOpenBookTranslator}
+     * Stores the book that is currently being read. Used in
+     * {@link org.geysermc.geyser.translator.protocol.java.inventory.JavaOpenBookTranslator}
      */
     @Setter
     private @Nullable ItemData currentBook = null;
@@ -862,7 +928,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     private float millisecondsPerTick = 50.0f;
     private boolean tickingFrozen = false;
     /**
-     * The amount of ticks requested by the server that the game should proceed with, even if the game tick loop is frozen.
+     * The amount of ticks requested by the server that the game should proceed
+     * with, even if the game tick loop is frozen.
      */
     @Setter
     private int stepTicks = 0;
@@ -918,7 +985,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         this.playerEntity = new SessionPlayerEntity(this);
         collisionManager.updatePlayerBoundingBox(this.playerEntity.position());
 
-        this.playerInventoryHolder = new InventoryHolder<>(this, new PlayerInventory(this), InventoryTranslator.PLAYER_INVENTORY_TRANSLATOR);
+        this.playerInventoryHolder = new InventoryHolder<>(this, new PlayerInventory(this),
+                InventoryTranslator.PLAYER_INVENTORY_TRANSLATOR);
         this.inventoryHolder = null;
         this.lastRecipeNetId = new AtomicInteger(InventoryUtils.LAST_RECIPE_NET_ID + 1);
 
@@ -932,34 +1000,32 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
      * Send all necessary packets to load Bedrock into the server
      */
     public void connect() {
-        int minY = BedrockDimension.OVERWORLD.minY();
-        int maxY = BedrockDimension.OVERWORLD.maxY();
-
-        // If not in GAME state, then the DIMENSION_TYPE registry will be uninitialised.
-        if (downstream != null && downstream.isState(ProtocolState.GAME)) {
-            for (JavaDimension javaDimension : this.javaRegistries.registry(JavaRegistries.DIMENSION_TYPE)) {
-                if (javaDimension.bedrockId() == BedrockDimension.OVERWORLD_ID) {
-                    minY = Math.min(minY, javaDimension.minY());
-                    maxY = Math.max(maxY, javaDimension.minY() + javaDimension.height());
-                }
-            }
+    	
+            // Work out the Bedrock-side height of every dimension (overworld, nether, end).
+        Iterable<JavaDimension> javaDimensions = List.of();
+        if (this.downstream != null && this.downstream.isState(ProtocolState.GAME)) {
+            javaDimensions = this.javaRegistries.registry(JavaRegistries.DIMENSION_TYPE);
         }
-        minY = Math.max(minY, -2032);
-        maxY = Math.min(maxY, 2032);
+        BedrockDimension[] heights = ExtendedHeights.compute(javaDimensions);
+        this.bedrockOverworldDimension = heights[BedrockDimension.OVERWORLD_ID];
+        this.bedrockNetherDimension = heights[BedrockDimension.DEFAULT_NETHER_ID];
+        this.bedrockEndDimension = heights[BedrockDimension.END_ID];
+        // setBedrockDimension() already ran for the first login, so point the current dimension at the new objects
+        DimensionUtils.setBedrockDimension(this, this.bedrockDimension.bedrockId());
 
-        if (minY < BedrockDimension.OVERWORLD.minY() || maxY > BedrockDimension.OVERWORLD.maxY()) {
-            final boolean isInOverworld = this.bedrockDimension == this.bedrockOverworldDimension;
-            this.bedrockOverworldDimension = new BedrockDimension(minY, maxY - minY, true, BedrockDimension.OVERWORLD_ID);
-            if (isInOverworld) {
-                this.bedrockDimension = this.bedrockOverworldDimension;
-            }
-            geyser.getLogger().debug("Extending overworld dimension to " + minY + " - " + maxY);
+        for (String line : ExtendedHeights.describe(heights)) {
+            this.geyser.getLogger().info(line);
+        }
 
+        // Only the overworld can be announced to the client, and only inside -512..512
+        if (ExtendedHeights.fitsDimensionData(this.bedrockOverworldDimension)) {
             DimensionDataPacket dimensionDataPacket = new DimensionDataPacket();
-            dimensionDataPacket.getDefinitions().add(new DimensionDefinition("minecraft:overworld", maxY, minY, 5, 3, GeyserIntegratedPackUtil.INTEGRATED_PACK_UUID, "", 192, true));
-            upstream.sendPacket(dimensionDataPacket);
+            dimensionDataPacket.getDefinitions().add(new DimensionDefinition("minecraft:overworld",
+                    this.bedrockOverworldDimension.maxY(), this.bedrockOverworldDimension.minY(), 5, 3,
+                    GeyserIntegratedPackUtil.INTEGRATED_PACK_UUID, "", 192, true));
+            this.upstream.sendPacket(dimensionDataPacket);
         }
-
+        
         startGame();
         sentSpawnPacket = true;
         syncEntityProperties();
@@ -984,7 +1050,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     /**
-     * Sends biome definitions, entity identifiers, camera presets, and creative content to the client.
+     * Sends biome definitions, entity identifiers, camera presets, and creative
+     * content to the client.
      */
     private void sendRegistryDefinitions() {
         BiomeDefinitionListPacket biomeDefinitionListPacket = new BiomeDefinitionListPacket();
@@ -1006,7 +1073,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     /**
-     * Sends the initial player spawn status, command settings, and default movement attributes.
+     * Sends the initial player spawn status, command settings, and default movement
+     * attributes.
      */
     private void sendInitialPlayerState() {
         PlayStatusPacket playStatusPacket = new PlayStatusPacket();
@@ -1020,29 +1088,35 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         UpdateAttributesPacket attributesPacket = new UpdateAttributesPacket();
         attributesPacket.setRuntimeEntityId(getPlayerEntity().geyserId());
         // Default move speed
-        // Bedrock clients move very fast by default until they get an attribute packet correcting the speed
+        // Bedrock clients move very fast by default until they get an attribute packet
+        // correcting the speed
         attributesPacket.setAttributes(Collections.singletonList(
-            GeyserAttributeType.MOVEMENT_SPEED.getAttribute()));
+                GeyserAttributeType.MOVEMENT_SPEED.getAttribute()));
         upstream.sendPacket(attributesPacket);
     }
 
     /**
-     * Sends the initial set of game rules to the Bedrock client during connection setup.
+     * Sends the initial set of game rules to the Bedrock client during connection
+     * setup.
      */
     private void sendInitialGameRules() {
         GameRulesChangedPacket gamerulePacket = new GameRulesChangedPacket();
         // Only allow the server to send health information
-        // Setting this to false allows natural regeneration to work false but doesn't break it being true
+        // Setting this to false allows natural regeneration to work false but doesn't
+        // break it being true
         gamerulePacket.getGameRules().add(new GameRuleData<>("naturalregeneration", false));
         // Don't let the client modify the inventory on death
-        // Setting this to true allows keep inventory to work if enabled but doesn't break functionality being false
+        // Setting this to true allows keep inventory to work if enabled but doesn't
+        // break functionality being false
         gamerulePacket.getGameRules().add(new GameRuleData<>("keepinventory", true));
-        // Ensure client doesn't try and do anything funky; the server handles this for us
+        // Ensure client doesn't try and do anything funky; the server handles this for
+        // us
         gamerulePacket.getGameRules().add(new GameRuleData<>("spawnradius", 0));
         // Recipe unlocking
         gamerulePacket.getGameRules().add(new GameRuleData<>("recipesunlock", true));
 
-        // On bedrock 26.10 and above, the client only shows the locator bar when there are
+        // On bedrock 26.10 and above, the client only shows the locator bar when there
+        // are
         // waypoints on it, so we're fine doing this
         gamerulePacket.getGameRules().add(new GameRuleData<>("locatorBar", true));
 
@@ -1056,7 +1130,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         }
 
         loggingIn = true;
-        // Always replace spaces with underscores to avoid illegal nicknames, e.g. with GeyserConnect
+        // Always replace spaces with underscores to avoid illegal nicknames, e.g. with
+        // GeyserConnect
         protocol = new MinecraftProtocol(username.replace(' ', '_'));
 
         try {
@@ -1068,7 +1143,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
 
     public void authenticateWithAuthChain(String authChain) {
         if (loggedIn) {
-            geyser.getLogger().severe(GeyserLocale.getLocaleStringLog("geyser.auth.already_loggedin", getAuthData() == null ? UNKNOWN_LOG_NAME : getAuthData().name()));
+            geyser.getLogger().severe(GeyserLocale.getLocaleStringLog("geyser.auth.already_loggedin",
+                    getAuthData() == null ? UNKNOWN_LOG_NAME : getAuthData().name()));
             return;
         }
 
@@ -1081,7 +1157,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             try {
                 JsonObject parsedAuthChain = GeyserImpl.GSON.fromJson(authChain, JsonObject.class);
                 if (parsedAuthChain.has("mcProfile")) { // Old Minecraft v4 auth chain
-                    parsedAuthChain = MinecraftAuth4To5Migrator.migrateJavaSave(parsedAuthChain, GeyserImpl.OAUTH_CONFIG);
+                    parsedAuthChain = MinecraftAuth4To5Migrator.migrateJavaSave(parsedAuthChain,
+                            GeyserImpl.OAUTH_CONFIG);
                 }
 
                 authManager = JavaAuthManager.fromJson(PendingMicrosoftAuthentication.AUTH_CLIENT, parsedAuthChain);
@@ -1093,9 +1170,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             }
 
             protocol = new MinecraftProtocol(
-                new GameProfile(mcProfile.getId(), mcProfile.getName()),
-                mcToken.getToken()
-            );
+                    new GameProfile(mcProfile.getId(), mcProfile.getName()),
+                    mcToken.getToken());
             geyser.saveAuthChain(bedrockUsername(), GeyserImpl.GSON.toJson(JavaAuthManager.toJson(authManager)));
             return Boolean.TRUE;
         }).whenComplete((successful, ex) -> {
@@ -1103,7 +1179,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
                 return;
             }
             if (successful == Boolean.FALSE) {
-                // The player is waiting for a spawn packet, so let's spawn them in now to show them forms
+                // The player is waiting for a spawn packet, so let's spawn them in now to show
+                // them forms
                 connect();
                 // Will be cached for after login
                 LoginEncryptionUtils.buildAndShowTokenExpiredWindow(this);
@@ -1127,7 +1204,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
      */
     public void authenticateWithMicrosoftCode(boolean offlineAccess) {
         if (loggedIn) {
-            geyser.getLogger().severe(GeyserLocale.getLocaleStringLog("geyser.auth.already_loggedin", getAuthData() == null ? UNKNOWN_LOG_NAME : getAuthData().name()));
+            geyser.getLogger().severe(GeyserLocale.getLocaleStringLog("geyser.auth.already_loggedin",
+                    getAuthData() == null ? UNKNOWN_LOG_NAME : getAuthData().name()));
             return;
         }
 
@@ -1138,9 +1216,9 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         packet.setTime(16000);
         sendUpstreamPacket(packet);
 
-        final PendingMicrosoftAuthentication.AuthenticationTask task = geyser.getPendingMicrosoftAuthentication().getOrCreateTask(
-            getAuthData().xuid()
-        );
+        final PendingMicrosoftAuthentication.AuthenticationTask task = geyser.getPendingMicrosoftAuthentication()
+                .getOrCreateTask(
+                        getAuthData().xuid());
         if (task.getAuthentication() != null && task.getAuthentication().isDone()) {
             onMicrosoftLoginComplete(task);
         } else {
@@ -1157,7 +1235,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
      * If successful, also begins connecting to the Java server.
      */
     public boolean onMicrosoftLoginComplete(PendingMicrosoftAuthentication.AuthenticationTask task) {
-        // A cancelled flow was replaced by a newer attempt, which completes the login instead
+        // A cancelled flow was replaced by a newer attempt, which completes the login
+        // instead
         if (closed || task.getAuthentication().isCancelled()) {
             return false;
         }
@@ -1165,8 +1244,10 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         return task.getAuthentication().handle((result, ex) -> {
             if (ex != null) {
                 geyser.getLogger().error("Failed to log in with Microsoft code!", ex);
-                if (ex instanceof CompletionException ce && ce.getCause() instanceof MinecraftProfileNotFoundException) {
-                    // Player is trying to join with a Microsoft account that doesn't have Java Edition purchased
+                if (ex instanceof CompletionException ce
+                        && ce.getCause() instanceof MinecraftProfileNotFoundException) {
+                    // Player is trying to join with a Microsoft account that doesn't have Java
+                    // Edition purchased
                     disconnect(GeyserLocale.getPlayerLocaleString("geyser.network.remote.invalid_account", locale()));
                 } else {
                     disconnect(ex.toString());
@@ -1178,9 +1259,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             MinecraftToken mcToken = result.getMinecraftToken().getCached();
 
             this.protocol = new MinecraftProtocol(
-                new GameProfile(mcProfile.getId(), mcProfile.getName()),
-                mcToken.getToken()
-            );
+                    new GameProfile(mcProfile.getId(), mcProfile.getName()),
+                    mcToken.getToken());
 
             try {
                 connectDownstream();
@@ -1196,37 +1276,43 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     /**
-     * After getting whatever credentials needed, we attempt to join the Java server.
+     * After getting whatever credentials needed, we attempt to join the Java
+     * server.
      */
     private void connectDownstream() {
         SessionLoginEvent loginEvent = new SessionLoginEvent(this, remoteServer, new Object2ObjectOpenHashMap<>());
         GeyserImpl.getInstance().eventBus().fire(loginEvent);
         if (loginEvent.isCancelled()) {
-            String disconnectReason = loginEvent.disconnectReason() == null ?
-                BedrockDisconnectReasons.DISCONNECTED : loginEvent.disconnectReason();
+            String disconnectReason = loginEvent.disconnectReason() == null ? BedrockDisconnectReasons.DISCONNECTED
+                    : loginEvent.disconnectReason();
             disconnect(disconnectReason);
             return;
         }
 
         this.cookies = loginEvent.cookies();
         // Don't allow changing the remote server when it's not up to us
-        // Just imagine the chaos of using an integrated world manager for an external server :)
-        this.remoteServer = this.geyser.platformType() == PlatformType.STANDALONE ? loginEvent.remoteServer() : remoteServer;
+        // Just imagine the chaos of using an integrated world manager for an external
+        // server :)
+        this.remoteServer = this.geyser.platformType() == PlatformType.STANDALONE ? loginEvent.remoteServer()
+                : remoteServer;
 
         // Start ticking
-        tickThread = tickEventLoop.scheduleAtFixedRate(this::tick, nanosecondsPerTick, nanosecondsPerTick, TimeUnit.NANOSECONDS);
+        tickThread = tickEventLoop.scheduleAtFixedRate(this::tick, nanosecondsPerTick, nanosecondsPerTick,
+                TimeUnit.NANOSECONDS);
 
         ClientSession downstream;
         if (geyser.getBootstrap().getSocketAddress() != null) {
             // We're going to connect through the JVM and not through TCP
             downstream = new LocalSession(geyser.getBootstrap().getSocketAddress(),
-                upstream.getAddress().getAddress().getHostAddress(),
-                this.protocol, this.tickEventLoop);
+                    upstream.getAddress().getAddress().getHostAddress(),
+                    this.protocol, this.tickEventLoop);
             downstream.setFlag(MinecraftConstants.CLIENT_HOST, this.remoteServer.address());
             downstream.setFlag(MinecraftConstants.CLIENT_PORT, this.remoteServer.port());
             this.downstream = new DownstreamSession(downstream);
         } else {
-            downstream = new ClientNetworkSession(new InetSocketAddress(this.remoteServer.address(), this.remoteServer.port()), this.protocol, tickEventLoop, null, null);
+            downstream = new ClientNetworkSession(
+                    new InetSocketAddress(this.remoteServer.address(), this.remoteServer.port()), this.protocol,
+                    tickEventLoop, null, null);
             this.downstream = new DownstreamSession(downstream);
 
             boolean resolveSrv = false;
@@ -1239,7 +1325,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             this.downstream.getSession().setFlag(BuiltinFlags.ATTEMPT_SRV_RESOLVE, resolveSrv);
         }
 
-        // Disable automatic creation of a new TcpClientSession when transferring - we don't use that functionality.
+        // Disable automatic creation of a new TcpClientSession when transferring - we
+        // don't use that functionality.
         this.downstream.getSession().setFlag(MinecraftConstants.FOLLOW_TRANSFERS, false);
 
         if (geyser.config().advanced().java().useHaproxyProtocol()) {
@@ -1255,8 +1342,10 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         // We manually add the default listener to ensure the order of listeners.
         protocol.setUseDefaultListeners(false);
 
-        // MCPL listener comes first to handle protocol state switching before Geyser translates packets
-        downstream.addListener(new ClientListener(HandshakeIntent.LOGIN, Boolean.getBoolean("Geyser.ValidateDecompression")));
+        // MCPL listener comes first to handle protocol state switching before Geyser
+        // translates packets
+        downstream.addListener(
+                new ClientListener(HandshakeIntent.LOGIN, Boolean.getBoolean("Geyser.ValidateDecompression")));
         // Geyser adapter second to ensure translating packets in the correct states
         downstream.addListener(new GeyserSessionAdapter(this));
 
@@ -1273,7 +1362,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             loggedIn = false;
 
             SessionDisconnectEvent disconnectEvent = new SessionDisconnectEventImpl(this, reason);
-            if (authData != null && clientData != null) { // can occur if player disconnects before Bedrock auth finishes
+            if (authData != null && clientData != null) { // can occur if player disconnects before Bedrock auth
+                                                          // finishes
                 // Fire SessionDisconnectEvent
                 geyser.getEventBus().fire(disconnectEvent);
             }
@@ -1287,8 +1377,10 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             } else {
                 // Downstream's disconnect will fire an event that prints a log message
                 // Otherwise, we print a message here
-                String address = geyser.config().logPlayerIpAddresses() ? upstream.getAddress().getAddress().toString() : "<IP address withheld>";
-                geyser.getLogger().info(GeyserLocale.getLocaleStringLog("geyser.network.disconnect", address, MessageTranslator.convertMessage(reason)));
+                String address = geyser.config().logPlayerIpAddresses() ? upstream.getAddress().getAddress().toString()
+                        : "<IP address withheld>";
+                geyser.getLogger().info(GeyserLocale.getLocaleStringLog("geyser.network.disconnect", address,
+                        MessageTranslator.convertMessage(reason)));
             }
 
             // Disconnect upstream if necessary
@@ -1301,8 +1393,10 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             if (playerEntity.uuid() != null) {
                 SkinProvider.removeBedrockSkin(playerEntity.uuid());
             }
-            // Don't cancel any pending Microsoft auth here - the whole point of PendingMicrosoftAuthentication
-            // is to let mobile users disconnect to finish auth in the browser. Task cleans up on timeout.
+            // Don't cancel any pending Microsoft auth here - the whole point of
+            // PendingMicrosoftAuthentication
+            // is to let mobile users disconnect to finish auth in the browser. Task cleans
+            // up on timeout.
         }
 
         if (tickThread != null) {
@@ -1324,7 +1418,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     /**
-     * Moves task to the session event loop if already not in it. Otherwise, the task is automatically ran.
+     * Moves task to the session event loop if already not in it. Otherwise, the
+     * task is automatically ran.
      */
     public void ensureInEventLoop(Runnable runnable) {
         if (tickEventLoop.inEventLoop()) {
@@ -1364,7 +1459,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         tickRate = MathUtils.clamp(tickRate, 1.0f, 10000.0f);
         millisecondsPerTick = 1000.0f / tickRate;
         nanosecondsPerTick = MathUtils.ceil(1000000000.0f / tickRate);
-        tickThread = tickEventLoop.scheduleAtFixedRate(this::tick, nanosecondsPerTick, nanosecondsPerTick, TimeUnit.NANOSECONDS);
+        tickThread = tickEventLoop.scheduleAtFixedRate(this::tick, nanosecondsPerTick, nanosecondsPerTick,
+                TimeUnit.NANOSECONDS);
     }
 
     private void executeRunnable(Runnable runnable) {
@@ -1430,7 +1526,7 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
                 clientVehicle.getVehicleComponent().tickVehicle();
             }
 
-            for (Iterator<Entity> it = entityCache.getDirtyEntities().iterator(); it.hasNext(); ) {
+            for (Iterator<Entity> it = entityCache.getDirtyEntities().iterator(); it.hasNext();) {
                 it.next().updateBedrockMetadata();
                 it.remove();
             }
@@ -1446,8 +1542,10 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             EntitySpectateHelper.tick(this);
 
             if (armAnimationTicks >= 0) {
-                // As of 1.18.2 Java Edition, it appears that the swing time is dynamically updated depending on the
-                // player's effect status, but the animation can cut short if the duration suddenly decreases
+                // As of 1.18.2 Java Edition, it appears that the swing time is dynamically
+                // updated depending on the
+                // player's effect status, but the animation can cut short if the duration
+                // suddenly decreases
                 // (from suddenly no longer having mining fatigue, for example)
                 // This math is referenced from Java Edition 1.18.2
                 int swingTotalDuration;
@@ -1477,7 +1575,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             this.dialogManager.tick();
             this.waypointCache.tick();
 
-            this.upstream.getSession().getPeer().sendPacketsImmediately(0, 0, queuedImmediatelyPackets.toArray(new BedrockPacket[0]));
+            this.upstream.getSession().getPeer().sendPacketsImmediately(0, 0,
+                    queuedImmediatelyPackets.toArray(new BedrockPacket[0]));
             queuedImmediatelyPackets.clear();
 
             CooldownUtils.tickCooldown(this);
@@ -1502,7 +1601,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         // https://minecraft.wiki/w/Day-night_cycle#24-hour_Minecraft_day
         SetTimePacket setTimePacket = new SetTimePacket();
         // We use modulus to prevent an integer overflow
-        // 24000 is the range of ticks that a Minecraft day can be; we times by 8 so all moon phases are visible
+        // 24000 is the range of ticks that a Minecraft day can be; we times by 8 so all
+        // moon phases are visible
         // (Last verified behavior: Bedrock 1.18.12 / Java 1.18.2)
         setTimePacket.setTime((int) (Math.abs(dayTimeTicks) % (24000 * 8)));
         this.sendUpstreamPacket(setTimePacket);
@@ -1571,7 +1671,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     public void setClientData(BedrockClientData data) {
         this.clientData = data;
         this.locale = data.getLanguageCode();
-        this.inputCache.setInputMode(org.cloudburstmc.protocol.bedrock.data.InputMode.values()[data.getCurrentInputMode().ordinal()]);
+        this.inputCache.setInputMode(
+                org.cloudburstmc.protocol.bedrock.data.InputMode.values()[data.getCurrentInputMode().ordinal()]);
     }
 
     public boolean hasFishingRodCast() {
@@ -1596,7 +1697,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
      */
     public void switchHeldSlot(int slot) {
         if (!spawned || slot < 0 || slot > 8 || playerInventoryHolder.inventory().getHeldItemSlot() == slot) {
-            // For the last condition - Don't update the slot if the slot is the same - not Java Edition behavior and messes with plugins such as Grief Prevention
+            // For the last condition - Don't update the slot if the slot is the same - not
+            // Java Edition behavior and messes with plugins such as Grief Prevention
             return;
         }
 
@@ -1613,7 +1715,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
 
         if (sneaking && newItem.is(Items.SHIELD)) {
             // Activate shield since we are already sneaking
-            // (No need to send a release item packet - Java doesn't do this when swapping items)
+            // (No need to send a release item packet - Java doesn't do this when swapping
+            // items)
             // Required to do it a tick later or else it doesn't register
             scheduleInEventLoop(() -> useItem(Hand.MAIN_HAND), nanosecondsPerTick, TimeUnit.NANOSECONDS);
         }
@@ -1637,7 +1740,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     /**
-     * Convenience method to reduce amount of duplicate code. Sends ServerboundUseItemPacket.
+     * Convenience method to reduce amount of duplicate code. Sends
+     * ServerboundUseItemPacket.
      */
     public void useItem(Hand hand, boolean useTouchRotation) {
         if (playerEntity.getFlag(EntityFlag.USING_ITEM)) {
@@ -1649,19 +1753,25 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             disableBlocking();
         }
 
-        // We don't want the crossbow to discharge instantly since the player is still holding down right click,
-        // so let's add a little bit of grace period before they can actually use the crossbow. This should be a short enough time
-        // so that they can actually discharge quickly but won't discharge if they don't want to.
+        // We don't want the crossbow to discharge instantly since the player is still
+        // holding down right click,
+        // so let's add a little bit of grace period before they can actually use the
+        // crossbow. This should be a short enough time
+        // so that they can actually discharge quickly but won't discharge if they don't
+        // want to.
         if (hand == Hand.MAIN_HAND && System.currentTimeMillis() - lastChargedProjectilesTime < 450L) {
             lastChargedProjectilesTime = 0;
 
-            // The client likes to cycle the crossbow here, so we need to update the crossbow item again.
-            playerInventoryHolder.updateSlot(playerInventoryHolder.inventory().getOffsetForHotbar(playerInventoryHolder.inventory().getHeldItemSlot()));
+            // The client likes to cycle the crossbow here, so we need to update the
+            // crossbow item again.
+            playerInventoryHolder.updateSlot(playerInventoryHolder.inventory()
+                    .getOffsetForHotbar(playerInventoryHolder.inventory().getHeldItemSlot()));
             return;
         }
 
         float yaw = playerEntity.getJavaYaw(), pitch = playerEntity.getPitch();
-        if (useTouchRotation) { // Only use touch rotation when we actually needed to, resolve https://github.com/GeyserMC/Geyser/issues/5704
+        if (useTouchRotation) { // Only use touch rotation when we actually needed to, resolve
+                                // https://github.com/GeyserMC/Geyser/issues/5704
             yaw = playerEntity.getBedrockInteractRotation().getY();
             pitch = playerEntity.getBedrockInteractRotation().getX();
         }
@@ -1671,13 +1781,15 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
 
     public void releaseItem() {
         // Followed to the Minecraft Protocol specification outlined at wiki.vg
-        ServerboundPlayerActionPacket releaseItemPacket = new ServerboundPlayerActionPacket(PlayerAction.RELEASE_USE_ITEM, Vector3i.ZERO,
-            Direction.DOWN, 0);
+        ServerboundPlayerActionPacket releaseItemPacket = new ServerboundPlayerActionPacket(
+                PlayerAction.RELEASE_USE_ITEM, Vector3i.ZERO,
+                Direction.DOWN, 0);
         sendDownstreamGamePacket(releaseItemPacket);
     }
 
     /**
-     * Checks to see if a shield is in either hand to activate blocking. If so, it sets the Bedrock client to display
+     * Checks to see if a shield is in either hand to activate blocking. If so, it
+     * sets the Bedrock client to display
      * blocking and sends a packet to the Java server.
      */
     public boolean attemptToBlock() {
@@ -1705,7 +1817,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     /**
-     * Starts ticking the amount of time that the Bedrock client has been swinging their arm, and disables blocking if
+     * Starts ticking the amount of time that the Bedrock client has been swinging
+     * their arm, and disables blocking if
      * blocking.
      */
     public void activateArmAnimationTicking() {
@@ -1727,8 +1840,9 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
      */
     private boolean disableBlocking() {
         if (playerEntity.getFlag(EntityFlag.BLOCKING)) {
-            ServerboundPlayerActionPacket releaseItemPacket = new ServerboundPlayerActionPacket(PlayerAction.RELEASE_USE_ITEM,
-                Vector3i.ZERO, Direction.DOWN, 0);
+            ServerboundPlayerActionPacket releaseItemPacket = new ServerboundPlayerActionPacket(
+                    PlayerAction.RELEASE_USE_ITEM,
+                    Vector3i.ZERO, Direction.DOWN, 0);
             sendDownstreamGamePacket(releaseItemPacket);
             playerEntity.setFlag(EntityFlag.BLOCKING, false);
             return true;
@@ -1738,8 +1852,9 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
 
     @Override
     public void requestOffhandSwap() {
-        ServerboundPlayerActionPacket swapHandsPacket = new ServerboundPlayerActionPacket(PlayerAction.SWAP_HANDS, Vector3i.ZERO,
-            Direction.DOWN, 0);
+        ServerboundPlayerActionPacket swapHandsPacket = new ServerboundPlayerActionPacket(PlayerAction.SWAP_HANDS,
+                Vector3i.ZERO,
+                Direction.DOWN, 0);
         sendDownstreamGamePacket(swapHandsPacket);
     }
 
@@ -1779,7 +1894,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     @Override
     public boolean hasPermission(String permission) {
         // for Geyser-Standalone, standalone's permission system will handle it.
-        // for server platforms, the session will be mapped to a server command sender, and the server's api will be used.
+        // for server platforms, the session will be mapped to a server command sender,
+        // and the server's api will be used.
         return geyser.commandRegistry().hasPermission(this, permission);
     }
 
@@ -1787,14 +1903,16 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
      * Sends a chat message to the Java server.
      */
     public void sendChat(String message) {
-        sendDownstreamGamePacket(new ServerboundChatPacket(message, Instant.now().toEpochMilli(), 0L, null, 0, new BitSet(), 0));
+        sendDownstreamGamePacket(
+                new ServerboundChatPacket(message, Instant.now().toEpochMilli(), 0L, null, 0, new BitSet(), 0));
     }
 
     /**
      * Sends a command to the Java server.
      */
     public void sendCommandPacket(String command) {
-        sendDownstreamGamePacket(new ServerboundChatCommandSignedPacket(command, Instant.now().toEpochMilli(), 0L, Collections.emptyList(), 0, new BitSet(), (byte) 0));
+        sendDownstreamGamePacket(new ServerboundChatCommandSignedPacket(command, Instant.now().toEpochMilli(), 0L,
+                Collections.emptyList(), 0, new BitSet(), (byte) 0));
     }
 
     /**
@@ -1837,7 +1955,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     private JoinAddress parsedJoinAddress() {
-        // NetherNet clients send the signaling URL they used, e.g. http://example.com:19132:19132
+        // NetherNet clients send the signaling URL they used, e.g.
+        // http://example.com:19132:19132
         String combined = Optional.ofNullable(clientData).orElseThrow().getServerAddress();
         return JoinAddress.parse(combined, geyser.config().bedrock().port());
     }
@@ -1847,9 +1966,12 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         Objects.requireNonNull(player, "player uuid must not be null!");
         Objects.requireNonNull(skinData, "skinData must not be null!");
 
-        // getEntityByUuid also finds the session's own player and spawned entities such as mannequins.
-        // Players in the tab list that are not currently spawned are only in the player cache.
-        AvatarEntity entity = this.entityCache.getEntityByUuid(player) instanceof AvatarEntity avatar ? avatar : this.entityCache.getPlayerEntity(player);
+        // getEntityByUuid also finds the session's own player and spawned entities such
+        // as mannequins.
+        // Players in the tab list that are not currently spawned are only in the player
+        // cache.
+        AvatarEntity entity = this.entityCache.getEntityByUuid(player) instanceof AvatarEntity avatar ? avatar
+                : this.entityCache.getPlayerEntity(player);
         if (entity == null) {
             return;
         }
@@ -1894,7 +2016,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     public void setServerRenderDistance(int renderDistance) {
-        // Ensure render distance is not above 96 as sending a larger value at any point crashes mobile clients and 96 is the max of any bedrock platform
+        // Ensure render distance is not above 96 as sending a larger value at any point
+        // crashes mobile clients and 96 is the max of any bedrock platform
         renderDistance = Math.min(renderDistance, 96);
         this.serverRenderDistance = renderDistance;
 
@@ -1902,9 +2025,12 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     /**
-     * Ensures that the ChunkRadiusUpdatedPacket uses the correct render distance for whatever the client distance is set as.
-     * If the server render distance is larger than the client's, then account for this and add some extra padding.
-     * We don't want to apply this for every render distance, if at all possible, because
+     * Ensures that the ChunkRadiusUpdatedPacket uses the correct render distance
+     * for whatever the client distance is set as.
+     * If the server render distance is larger than the client's, then account for
+     * this and add some extra padding.
+     * We don't want to apply this for every render distance, if at all possible,
+     * because
      */
     private void recalculateBedrockRenderDistance() {
         int renderDistance = ChunkUtils.squareToCircle(this.serverRenderDistance);
@@ -1919,7 +2045,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
 
     public void setOpPermissionLevel(int opPermissionLevel) {
         this.opPermissionLevel = opPermissionLevel;
-        if (gameRuleHandler.getState() == GameRuleHandler.State.SHOWN || gameRuleHandler.getState() == GameRuleHandler.State.WAITING) {
+        if (gameRuleHandler.getState() == GameRuleHandler.State.SHOWN
+                || gameRuleHandler.getState() == GameRuleHandler.State.WAITING) {
             closeForm();
         }
     }
@@ -1930,13 +2057,15 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         if (this.downstream != null && this.downstream.isState(ProtocolState.CONFIGURATION)) {
             this.prepareForConfigurationForm();
         }
-        // First close any dialogs that are open. This won't execute the dialog's closing action.
+        // First close any dialogs that are open. This won't execute the dialog's
+        // closing action.
         dialogManager.close();
         return doSendForm(form);
     }
 
     /**
-     * Sends a form without first closing any open dialog. This should only be used by {@link org.geysermc.geyser.session.dialog.Dialog}s.
+     * Sends a form without first closing any open dialog. This should only be used
+     * by {@link org.geysermc.geyser.session.dialog.Dialog}s.
      */
     public void sendDialogForm(@NonNull Form form) {
         doSendForm(form);
@@ -1981,7 +2110,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             connect();
         }
         // Disable time progression whilst the form is open
-        // Once logged into the game this is set correctly when receiving a time packet from the server
+        // Once logged into the game this is set correctly when receiving a time packet
+        // from the server
         resetTimeParameters();
     }
 
@@ -2003,7 +2133,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     /**
-     * @deprecated since Cumulus version 1.1, and will be removed when Cumulus 2.0 releases. Please use the new forms instead.
+     * @deprecated since Cumulus version 1.1, and will be removed when Cumulus 2.0
+     *             releases. Please use the new forms instead.
      */
     @Deprecated
     public void sendForm(org.geysermc.cumulus.Form<?> form) {
@@ -2011,7 +2142,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     /**
-     * @deprecated since Cumulus version 1.1, and will be removed when Cumulus 2.0 releases. Please use the new forms instead.
+     * @deprecated since Cumulus version 1.1, and will be removed when Cumulus 2.0
+     *             releases. Please use the new forms instead.
      */
     @Deprecated
     public void sendForm(org.geysermc.cumulus.util.FormBuilder<?, ?> formBuilder) {
@@ -2025,11 +2157,10 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
 
         JigsawStructureDataPacket jigsawStructureDataPacket = new JigsawStructureDataPacket();
         jigsawStructureDataPacket.setJigsawStructureDataTag(NbtMap.fromMap(Map.of(
-            "processors", NbtList.EMPTY,
-            "template_pools", NbtList.EMPTY,
-            "jigsaws", NbtList.EMPTY,
-            "structure_sets", NbtList.EMPTY
-        )));
+                "processors", NbtList.EMPTY,
+                "template_pools", NbtList.EMPTY,
+                "jigsaws", NbtList.EMPTY,
+                "structure_sets", NbtList.EMPTY)));
         upstream.sendPacket(jigsawStructureDataPacket);
 
         VoxelShapesPacket voxelShapesPacket = new VoxelShapesPacket();
@@ -2054,7 +2185,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     /**
-     * Builds and configures the initial StartGamePacket with world settings, player info, and item/block data.
+     * Builds and configures the initial StartGamePacket with world settings, player
+     * info, and item/block data.
      */
     private StartGamePacket buildStartGamePacket() {
         StartGamePacket startGamePacket = new StartGamePacket();
@@ -2137,7 +2269,9 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
      * Adds required experimental feature toggles to the start game packet.
      */
     private void configureExperiments(StartGamePacket startGamePacket) {
-        // See https://learn.microsoft.com/en-us/minecraft/creator/documents/experimentalfeaturestoggle for info on each experiment
+        // See
+        // https://learn.microsoft.com/en-us/minecraft/creator/documents/experimentalfeaturestoggle
+        // for info on each experiment
         // data_driven_items (Holiday Creator Features) is needed for blocks and items
         startGamePacket.getExperiments().add(new ExperimentData("data_driven_items", true));
         // Needed for block properties for states
@@ -2177,7 +2311,7 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             unconfirmedTeleport.resetUnconfirmedFor();
             geyser.getLogger().debug("Resending teleport " + unconfirmedTeleport.getTeleportConfirmId());
             getPlayerEntity().moveAbsolute(unconfirmedTeleport.getPosition(),
-                unconfirmedTeleport.getYaw(), unconfirmedTeleport.getPitch(), playerEntity.isOnGround(), true);
+                    unconfirmedTeleport.getYaw(), unconfirmedTeleport.getPitch(), playerEntity.isOnGround(), true);
 
             if (unconfirmedTeleport.getTeleportType() == TeleportCache.TeleportType.KEEP_VELOCITY) {
                 SetEntityMotionPacket entityMotionPacket = new SetEntityMotionPacket();
@@ -2231,7 +2365,7 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     /**
      * Send a packet to the remote server if in the specified state.
      *
-     * @param packet the java edition packet from MCProtocolLib
+     * @param packet        the java edition packet from MCProtocolLib
      * @param intendedState the state the client should be in
      */
     public void sendDownstreamPacket(Packet packet, ProtocolState intendedState) {
@@ -2245,7 +2379,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         }
 
         if (protocol.getOutboundState() != intendedState) {
-            geyser.getLogger().debug("Tried to send " + packet.getClass().getSimpleName() + " packet while not in " + intendedState.name() + " outbound state. Current state: " + protocol.getOutboundState().name());
+            geyser.getLogger().debug("Tried to send " + packet.getClass().getSimpleName() + " packet while not in "
+                    + intendedState.name() + " outbound state. Current state: " + protocol.getOutboundState().name());
             return;
         }
 
@@ -2280,11 +2415,13 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
 
     private void sendDownstreamPacket0(Packet packet) {
         ProtocolState state = protocol.getOutboundState();
-        if (state == ProtocolState.GAME || state == ProtocolState.CONFIGURATION || packet.getClass() == ServerboundCustomQueryAnswerPacket.class
-            || packet.getClass() == ServerboundCookieResponsePacket.class) {
+        if (state == ProtocolState.GAME || state == ProtocolState.CONFIGURATION
+                || packet.getClass() == ServerboundCustomQueryAnswerPacket.class
+                || packet.getClass() == ServerboundCookieResponsePacket.class) {
             downstream.sendPacket(packet);
         } else {
-            geyser.getLogger().debug("Tried to send downstream packet " + packet.getClass().getSimpleName() + " before connected to the server");
+            geyser.getLogger().debug("Tried to send downstream packet " + packet.getClass().getSimpleName()
+                    + " before connected to the server");
         }
     }
 
@@ -2296,13 +2433,15 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
      */
     public void setReducedDebugInfo(boolean value) {
         reducedDebugInfo = value;
-        // Set the showCoordinates data. This is done because updateShowCoordinates() uses this gamerule as a variable.
+        // Set the showCoordinates data. This is done because updateShowCoordinates()
+        // uses this gamerule as a variable.
         preferencesCache.updateShowCoordinates();
     }
 
     /**
      * Changes the daylight cycle gamerule on the client.
-     * The gamerule is true whenever the clock rate is normal (1.0), and false otherwise (because then we keep track of time).
+     * The gamerule is true whenever the clock rate is normal (1.0), and false
+     * otherwise (because then we keep track of time).
      *
      * @param shouldTick if the client should tick its daylight cycle clock
      */
@@ -2311,15 +2450,18 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             return;
         }
         sendGameRule("dodaylightcycle", shouldTick);
-        // Save the value so we don't have to constantly send a daylight cycle gamerule update
+        // Save the value so we don't have to constantly send a daylight cycle gamerule
+        // update
         this.shouldClientTickClock = shouldTick;
     }
 
     /**
      * Sets the current Java tick counters
      *
-     * @param timeTicks the current day time ticks according to the server (minecraft:overworld clock)
-     * @param partialTick the current partial day time tick according to the server (minecraft:overworld clock)
+     * @param timeTicks   the current day time ticks according to the server
+     *                    (minecraft:overworld clock)
+     * @param partialTick the current partial day time tick according to the server
+     *                    (minecraft:overworld clock)
      */
     public void setTimeTicks(long timeTicks, float partialTick) {
         this.dayTimeTicks = timeTicks;
@@ -2333,9 +2475,12 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     /**
-     * Resets the Java game tick and time tick (time tick, partial tick, clock rate) counters to their initial values.
+     * Resets the Java game tick and time tick (time tick, partial tick, clock rate)
+     * counters to their initial values.
      *
-     * <p>Please note that this also freezes time as the initial clock rate value is 0.</p>
+     * <p>
+     * Please note that this also freezes time as the initial clock rate value is 0.
+     * </p>
      */
     public void resetTimeParameters() {
         setGameTicks(0L);
@@ -2347,7 +2492,7 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
      * Send a gamerule value to the client
      *
      * @param gameRule The gamerule to send
-     * @param value The value of the gamerule
+     * @param value    The value of the gamerule
      */
     public void sendGameRule(String gameRule, Object value) {
         GameRulesChangedPacket gameRulesChangedPacket = new GameRulesChangedPacket();
@@ -2363,11 +2508,14 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     public void sendAdventureSettings() {
         long bedrockId = playerEntity.geyserId();
         // Set command permission if OP permission level is high enough
-        // This allows mobile players access to a GUI for doing commands. The commands there do not change above OPERATOR
+        // This allows mobile players access to a GUI for doing commands. The commands
+        // there do not change above OPERATOR
         // and all commands there are accessible with OP permission level 2
-        CommandPermission commandPermission = opPermissionLevel >= 2 ? CommandPermission.GAME_DIRECTORS : CommandPermission.ANY;
+        CommandPermission commandPermission = opPermissionLevel >= 2 ? CommandPermission.GAME_DIRECTORS
+                : CommandPermission.ANY;
         // Required to make command blocks destroyable
-        PlayerPermission playerPermission = opPermissionLevel >= 2 ? PlayerPermission.OPERATOR : PlayerPermission.MEMBER;
+        PlayerPermission playerPermission = opPermissionLevel >= 2 ? PlayerPermission.OPERATOR
+                : PlayerPermission.MEMBER;
 
         // Update the noClip and worldImmutable values based on the current gamemode
         boolean spectator = gameMode == GameMode.SPECTATOR;
@@ -2397,7 +2545,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         abilities.add(Ability.MINE);
         // Needed so you can drop items
         abilities.add(Ability.DOORS_AND_SWITCHES);
-        // Required for lecterns to work (likely started around 1.19.10; confirmed on 1.19.70)
+        // Required for lecterns to work (likely started around 1.19.10; confirmed on
+        // 1.19.70)
         abilities.add(Ability.OPEN_CONTAINERS);
         if (gameMode == GameMode.CREATIVE) {
             // Needed so the client doesn't attempt to take away items
@@ -2409,7 +2558,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         }
 
         if (commandPermission == CommandPermission.GAME_DIRECTORS) {
-            // Fixes a bug? since 1.19.11 where the player can change their gamemode in Bedrock settings and
+            // Fixes a bug? since 1.19.11 where the player can change their gamemode in
+            // Bedrock settings and
             // a packet is not sent to the server.
             // https://github.com/GeyserMC/Geyser/issues/3191
             abilities.add(Ability.OPERATOR_COMMANDS);
@@ -2441,12 +2591,14 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
     }
 
     /**
-     * Builds the ability layer for spectator mode with the appropriate ability set and values.
+     * Builds the ability layer for spectator mode with the appropriate ability set
+     * and values.
      */
     private AbilityLayer buildSpectatorAbilityLayer() {
         AbilityLayer spectatorLayer = new AbilityLayer();
         spectatorLayer.setLayerType(AbilityLayer.Type.SPECTATOR);
-        // Setting all abilitySet causes the zoom issue... BDS only sends these, so ig we will too
+        // Setting all abilitySet causes the zoom issue... BDS only sends these, so ig
+        // we will too
         Set<Ability> abilitySet = spectatorLayer.getAbilitiesSet();
         abilitySet.add(Ability.BUILD);
         abilitySet.add(Ability.MINE);
@@ -2479,17 +2631,21 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         return 2; // unfortunate default until we got more info
     }
 
-    // We need to send our skin parts to the server otherwise java sees us with no hat, jacket etc
+    // We need to send our skin parts to the server otherwise java sees us with no
+    // hat, jacket etc
     private static final List<SkinPart> SKIN_PARTS = Arrays.asList(SkinPart.values());
 
     /**
-     * Send a packet to the server to indicate client render distance, locale, skin parts, and hand preference.
+     * Send a packet to the server to indicate client render distance, locale, skin
+     * parts, and hand preference.
      */
     public void sendJavaClientSettings() {
-        // Locale is lowercase on Java - (https://github.com/GeyserMC/Geyser/issues/5235)
-        ServerboundClientInformationPacket clientSettingsPacket = new ServerboundClientInformationPacket(locale().toLowerCase(Locale.ROOT),
-            getRenderDistance(), ChatVisibility.FULL, true, SKIN_PARTS,
-            HandPreference.RIGHT_HAND, false, true, ParticleStatus.ALL); // TODO particle status
+        // Locale is lowercase on Java -
+        // (https://github.com/GeyserMC/Geyser/issues/5235)
+        ServerboundClientInformationPacket clientSettingsPacket = new ServerboundClientInformationPacket(
+                locale().toLowerCase(Locale.ROOT),
+                getRenderDistance(), ChatVisibility.FULL, true, SKIN_PARTS,
+                HandPreference.RIGHT_HAND, false, true, ParticleStatus.ALL); // TODO particle status
         sendDownstreamPacket(clientSettingsPacket);
     }
 
@@ -2525,8 +2681,9 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         return switch (this.pose) {
             case SNEAKING -> 1.27f;
             case SWIMMING,
-                 FALL_FLYING, // Elytra
-                 SPIN_ATTACK -> 0.4f; // Trident spin attack
+                    FALL_FLYING, // Elytra
+                    SPIN_ATTACK ->
+                0.4f; // Trident spin attack
             case SLEEPING -> 0.2f;
             default -> VanillaEntities.PLAYER_ENTITY_OFFSET; // 1.62F
         };
@@ -2576,7 +2733,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         this.thunderStrength = strength;
 
         // Do not send thunder packet if not raining
-        // The bedrock client will start raining automatically when updating thunder strength
+        // The bedrock client will start raining automatically when updating thunder
+        // strength
         // https://github.com/GeyserMC/Geyser/issues/3679
         if (!isRaining()) {
             return;
@@ -2635,7 +2793,7 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
         if (clientData == null) {
             return BedrockPlatform.UNKNOWN;
         }
-        return BedrockPlatform.values()[clientData.getDeviceOs().ordinal()]; //todo
+        return BedrockPlatform.values()[clientData.getDeviceOs().ordinal()]; // todo
     }
 
     @Override
@@ -2645,17 +2803,17 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
 
     @Override
     public @NonNull UiProfile uiProfile() {
-        return UiProfile.values()[clientData.getUiProfile().ordinal()]; //todo
+        return UiProfile.values()[clientData.getUiProfile().ordinal()]; // todo
     }
 
     @Override
     public @NonNull InputMode inputMode() {
-        return InputMode.values()[inputCache.getInputMode().ordinal()]; //todo
+        return InputMode.values()[inputCache.getInputMode().ordinal()]; // todo
     }
 
     @Override
     public boolean isLinked() {
-        return false; //todo
+        return false; // todo
     }
 
     @SuppressWarnings("ConstantConditions") // Need to enforce the parameter annotations

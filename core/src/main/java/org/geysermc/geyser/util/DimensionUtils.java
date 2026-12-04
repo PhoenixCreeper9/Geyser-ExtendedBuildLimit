@@ -163,8 +163,8 @@ public class DimensionUtils {
 
     public static void setBedrockDimension(GeyserSession session, int bedrockDimension) {
         session.setBedrockDimension(switch (bedrockDimension) {
-            case BedrockDimension.END_ID -> BedrockDimension.THE_END;
-            case BedrockDimension.DEFAULT_NETHER_ID -> BedrockDimension.THE_NETHER; // JavaDimension *should* be set to BEDROCK_END_ID if the Nether workaround is enabled.
+            case BedrockDimension.END_ID -> session.getBedrockEndDimension();
+            case BedrockDimension.DEFAULT_NETHER_ID -> session.getBedrockNetherDimension();
             default -> session.getBedrockOverworldDimension();
         });
     }
